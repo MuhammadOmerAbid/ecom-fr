@@ -66,11 +66,11 @@ export default function Hero() {
         <div style={{ position: 'relative', maxWidth: 560 }}>
           <div className="animate-rev-up" style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
             <span className="ms" style={{ color: '#abcfb8', fontSize: 20, fontVariationSettings: "'FILL' 1" }}>chair</span>
-            <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase', color: '#abcfb8' }}>Exclusive Artisan Collection</span>
+            <span style={{ fontFamily: 'var(--font-accent)', fontSize: 18, fontStyle: 'italic', fontWeight: 600, letterSpacing: '.03em', color: '#abcfb8' }}>Exclusive Artisan Collection</span>
           </div>
           <h1
             className="animate-rev-up delay-100"
-            style={{ fontFamily: "'Comfortaa', cursive", fontSize: 74, lineHeight: 1.04, letterSpacing: '-.02em', fontWeight: 700, margin: 0 }}
+            style={{ fontFamily: 'var(--font-display)', fontSize: 74, lineHeight: 1.04, letterSpacing: '-.035em', fontWeight: 700, margin: 0 }}
           >
             <span style={{ color: '#9fb3a6', fontWeight: 400 }}>Make Space for</span><br />
             <span style={{ color: '#f1efe9', fontWeight: 700, textShadow: '0 0 28px rgba(171,207,184,.28)' }}>Something Better</span>
@@ -216,21 +216,21 @@ export default function Hero() {
           >
             <div className="animate-fade-up delay-750" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
               <div>
-                <h2 style={{ fontFamily: "'Comfortaa', cursive", fontSize: 24, fontWeight: 700, letterSpacing: '-.02em', color: '#141410', margin: '0 0 4px', lineHeight: 1.1 }}>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, letterSpacing: '-.035em', color: '#141410', margin: '0 0 4px', lineHeight: 1.1 }}>
                   Orris Chair
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
                   {[...Array(5)].map((_, i) => (
                     <span key={i} className="ms ms-fill" style={{ color: '#e0a82e', fontSize: 15 }}>star</span>
                   ))}
-                  <span style={{ fontSize: 12, color: 'rgba(20,20,16,.55)', marginLeft: 6, fontFamily: "'Geist Mono', monospace" }}>(124)</span>
+                  <span style={{ fontSize: 12, color: 'rgba(20,20,16,.55)', marginLeft: 6, fontFamily: 'var(--font-mono)' }}>(124)</span>
                 </div>
               </div>
-              <span style={{ fontSize: 24, fontWeight: 700, color: '#141410', fontFamily: "'Geist Mono', monospace" }}>$320</span>
+              <span style={{ fontSize: 24, fontWeight: 700, color: '#141410', fontFamily: 'var(--font-mono)' }}>$320</span>
             </div>
             <div className="animate-fade-up delay-900" style={{ display: 'flex', gap: 12, marginTop: 16 }}>
               <button
-                onClick={() => addToCart({ id: 'orris-chair', productId: 'orris-chair', variantId: 'orris-chair-default', name: 'Orris Chair', sku: 'ORC-001', price: 320, image: '', quantity: 1, maxQty: 10 })}
+                onClick={() => addToCart({ id: 'orris-chair', name: 'Orris Chair', price: 320, image: '', quantity: 1, maxQty: 10 })}
                 style={{
                   flex: 1,
                   background: '#1a3a2a',

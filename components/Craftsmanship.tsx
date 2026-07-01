@@ -30,7 +30,7 @@ export default function Craftsmanship() {
           Our Philosophy
         </span>
         <h2
-          style={{ fontFamily: "'Comfortaa', cursive", fontSize: 44, fontWeight: 700, letterSpacing: '-.02em', lineHeight: 1.12, margin: '22px 0 24px' }}
+          style={{ fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 700, letterSpacing: '-.035em', lineHeight: 1.12, margin: '22px 0 24px' }}
           className="h2-resp"
         >
           Sustainable Craftsmanship
@@ -43,7 +43,7 @@ export default function Craftsmanship() {
         </p>
         <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
           <div>
-            <div style={{ fontSize: 34, fontWeight: 600, color: '#abcfb8', fontFamily: "'Geist Mono', monospace" }}>100%</div>
+            <div style={{ fontSize: 34, fontWeight: 600, color: '#abcfb8', fontFamily: 'var(--font-mono)' }}>100%</div>
             <div style={{ fontSize: 12, letterSpacing: '.1em', textTransform: 'uppercase', color: '#c1c8c2', marginTop: 6 }}>Recycled Packaging</div>
           </div>
           <div>

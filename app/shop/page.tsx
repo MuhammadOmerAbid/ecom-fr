@@ -19,7 +19,7 @@ async function getProducts(searchParams: ShopPageProps['searchParams']): Promise
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
     if (!apiUrl) throw new Error('no api');
     const params = new URLSearchParams(Object.entries(searchParams).filter(([, v]) => v).map(([k, v]) => [k, v as string]));
-    const res = await fetch(`${apiUrl}/products?${params}`, { next: { revalidate: 60 } });
+    const res = await fetch(`${apiUrl}/products?${params}`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) });
     if (!res.ok) throw new Error('api error');
     const json = await res.json();
     const data = json.data ?? [];

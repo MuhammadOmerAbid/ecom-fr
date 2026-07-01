@@ -7,28 +7,37 @@ import ProductGrid from '@/components/storefront/ProductGrid';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { formatPrice, getStockStatus } from '@/lib/utils';
+import { DEMO_PRODUCTS } from '@/lib/demo-products';
 
 interface ProductPageProps { params: { slug: string } }
 
 async function getProduct(slug: string): Promise<Product | null> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${slug}`, { next: { revalidate: 60 } });
-    if (!res.ok) return null;
-    return (await res.json()).data;
-  } catch {
-    return null;
-  }
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products/${slug}`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (res.ok) {
+      const data = (await res.json()).data;
+      if (data) return data;
+    }
+  } catch {}
+  return DEMO_PRODUCTS.find((p) => p.slug === slug) ?? null;
 }
 
 async function getRelated(categoryId: string, excludeId: string): Promise<Product[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?category=${categoryId}&pageSize=8`, { next: { revalidate: 60 } });
-    if (!res.ok) return [];
-    const json = await res.json();
-    return (json.data ?? []).filter((p: Product) => p.id !== excludeId);
-  } catch {
-    return [];
-  }
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?category=${categoryId}&pageSize=8`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const data = json.data ?? [];
+      if (data.length > 0) return data.filter((p: Product) => p.id !== excludeId);
+    }
+  } catch {}
+  return DEMO_PRODUCTS.filter((p) => p.categoryId === categoryId && p.id !== excludeId).slice(0, 8);
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
@@ -67,7 +76,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p style={{ fontSize: 10, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#8b928c', marginBottom: 12 }}>
                 {product.category.name}
               </p>
-              <h1 style={{ fontFamily: 'Comfortaa, cursive', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 300, color: '#e5e2dc', margin: '0 0 20px', lineHeight: 1.2 }}>
+              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 300, color: '#e5e2dc', margin: '0 0 20px', lineHeight: 1.2 }}>
                 {product.name}
               </h1>
 
@@ -90,7 +99,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.description}
               </p>
 
-              <VariantSelector variants={product.variants} productId={product.id} disabled={stockStatus === 'OUT_OF_STOCK'} />
+              <VariantSelector
+                variants={product.variants}
+                productId={product.id}
+                productName={product.name}
+                productImage={product.images.find((i) => i.isPrimary)?.url ?? product.images[0]?.url}
+                disabled={stockStatus === 'OUT_OF_STOCK'}
+              />
             </div>
           </div>
 
@@ -100,7 +115,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p style={{ fontSize: 10, letterSpacing: '0.4em', textTransform: 'uppercase', color: '#abcfb8', marginBottom: 8 }}>
                 You may also like
               </p>
-              <h2 style={{ fontFamily: 'Comfortaa, cursive', fontSize: 28, fontWeight: 300, color: '#e5e2dc', margin: '0 0 40px' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 300, color: '#e5e2dc', margin: '0 0 40px' }}>
                 From {product.category.name}
               </h2>
               <ProductGrid products={related} />

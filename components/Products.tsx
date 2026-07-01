@@ -39,7 +39,7 @@ export default function Products() {
       >
         <div>
           <h2
-            style={{ fontFamily: "'Comfortaa', cursive", fontSize: 44, fontWeight: 700, letterSpacing: '-.02em', lineHeight: 1.12, margin: 0 }}
+            style={{ fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 700, letterSpacing: '-.035em', lineHeight: 1.12, margin: 0 }}
             className="h2-resp"
           >
             Designer Favorites

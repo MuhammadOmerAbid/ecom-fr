@@ -1,38 +1,44 @@
-import { auth } from '@/lib/auth';
+import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { DEMO_INVENTORY, type AdminInventoryRecord } from '@/lib/demo-admin-data';
 
-interface InventoryRecord {
-  id: string; sku: string; quantity: number; reorderPoint: number; reorderQty: number;
-  variant: { id: string; color?: string | null; size?: string | null; product: { name: string } };
-}
-
-async function getInventory(status?: string): Promise<InventoryRecord[]> {
-  const params = new URLSearchParams({ ...(status && { status }) });
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/inventory?${params}`, { next: { revalidate: 0 } });
-  if (!res.ok) return [];
-  return (await res.json()).data;
+async function getInventory(status?: string): Promise<AdminInventoryRecord[]> {
+  try {
+    const params = new URLSearchParams({ ...(status && { status }) });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/inventory?${params}`, { next: { revalidate: 0 }, signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error('api error');
+    const data = (await res.json()).data;
+    if (Array.isArray(data) && data.length > 0) return data;
+  } catch {}
+  // Filter demo data by status if requested
+  if (status === 'low') return DEMO_INVENTORY.filter((r) => r.quantity > 0 && r.quantity <= r.reorderPoint);
+  if (status === 'out') return DEMO_INVENTORY.filter((r) => r.quantity === 0);
+  return DEMO_INVENTORY;
 }
 
 export default async function AdminInventoryPage({ searchParams }: { searchParams: { status?: string } }) {
-  const session = await auth();
+  const session = await devAuth();
   if (!session || !['ADMIN', 'STAFF'].includes((session.user as { role?: string }).role ?? '')) redirect('/');
 
   const records = await getInventory(searchParams.status);
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'Montserrat, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
             <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
             <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Inventory</h1>
           </div>
-          <div style={{ display: 'flex', gap: 12 }}>
-            <Link href="/admin/inventory?status=low" style={{ background: '#1c1c18', border: '1px solid #424843', color: '#e6a817', padding: '10px 16px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Link href="/admin/inventory" style={{ background: !searchParams.status ? '#abcfb8' : '#1c1c18', border: '1px solid #424843', color: !searchParams.status ? '#141410' : '#c1c8c2', padding: '10px 16px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
+              All
+            </Link>
+            <Link href="/admin/inventory?status=low" style={{ background: searchParams.status === 'low' ? '#e6a817' : '#1c1c18', border: '1px solid #424843', color: searchParams.status === 'low' ? '#141410' : '#e6a817', padding: '10px 16px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
               Low Stock
             </Link>
-            <Link href="/admin/inventory?status=out" style={{ background: '#1c1c18', border: '1px solid #424843', color: '#c0392b', padding: '10px 16px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
+            <Link href="/admin/inventory?status=out" style={{ background: searchParams.status === 'out' ? '#c0392b' : '#1c1c18', border: '1px solid #424843', color: searchParams.status === 'out' ? '#fff' : '#c0392b', padding: '10px 16px', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
               Out of Stock
             </Link>
           </div>
@@ -44,6 +50,9 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
               <span key={h} style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#8b928c' }}>{h}</span>
             ))}
           </div>
+          {records.length === 0 && (
+            <p style={{ padding: '32px 20px', color: '#8b928c', fontSize: 13 }}>No inventory records match this filter.</p>
+          )}
           {records.map((r) => {
             const isOut = r.quantity === 0;
             const isLow = !isOut && r.quantity <= r.reorderPoint;

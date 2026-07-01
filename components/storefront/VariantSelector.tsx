@@ -8,10 +8,12 @@ import { formatPrice, getStockStatus } from '@/lib/utils';
 interface VariantSelectorProps {
   variants: ProductVariant[];
   productId: string;
+  productName: string;
+  productImage?: string;
   disabled?: boolean;
 }
 
-export default function VariantSelector({ variants, productId, disabled }: VariantSelectorProps) {
+export default function VariantSelector({ variants, productId, productName, productImage, disabled }: VariantSelectorProps) {
   const [selectedId, setSelectedId] = useState(variants[0]?.id ?? '');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -24,19 +26,22 @@ export default function VariantSelector({ variants, productId, disabled }: Varia
   const maxQty = selected?.inventory?.quantity ?? 0;
 
   // Group variants by color for visual swatches, show size as separate buttons
-  const colors = [...new Set(variants.map((v) => v.color).filter(Boolean))];
+  const colors = Array.from(new Set(variants.map((v) => v.color).filter(Boolean)));
   const sizesForColor = variants.filter((v) => v.color === selected?.color);
 
   function handleAddToCart() {
     if (!selected || disabled || stockStatus === 'OUT_OF_STOCK') return;
+    const variantLabel = [selected.color, selected.size, selected.material]
+      .filter(Boolean).join(' / ');
     addToCart({
       id: selected.id,
       productId,
       variantId: selected.id,
-      name: `${selected.color ?? ''} ${selected.size ?? ''}`.trim(),
+      name: productName,
+      sub: variantLabel || selected.sku,
       sku: selected.sku,
       price: Number(selected.price),
-      image: '',
+      image: productImage ?? '',
       quantity: qty,
       maxQty,
     });

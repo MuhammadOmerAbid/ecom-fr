@@ -61,12 +61,11 @@ export default function Splash({ visible }: SplashProps) {
         </div>
         <div
           style={{
+            fontFamily: 'var(--font-display)',
             fontSize: 34,
             fontWeight: 600,
-            letterSpacing: '.34em',
-            textTransform: 'uppercase',
+            letterSpacing: '-.035em',
             color: '#e5e2dc',
-            paddingLeft: '.34em',
           }}
         >
           LuminaDecor
@@ -74,9 +73,11 @@ export default function Splash({ visible }: SplashProps) {
         <div
           style={{
             marginTop: 16,
-            fontSize: 12,
-            letterSpacing: '.3em',
-            textTransform: 'uppercase',
+            fontFamily: 'var(--font-accent)',
+            fontSize: 18,
+            fontStyle: 'italic',
+            fontWeight: 600,
+            letterSpacing: '.03em',
             color: 'rgba(171,207,184,.6)',
           }}
         >

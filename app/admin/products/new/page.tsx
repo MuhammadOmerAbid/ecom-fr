@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 interface VariantInput { sku: string; color: string; size: string; material: string; price: string; compareAtPrice: string; quantity: string }
+interface Category { id: string; name: string; children?: Category[] }
 
 const emptyVariant = (): VariantInput => ({ sku: '', color: '', size: '', material: '', price: '', compareAtPrice: '', quantity: '0' });
 
@@ -18,6 +19,11 @@ export default function NewProductPage() {
   const router = useRouter();
   const [form, setForm] = useState({ name: '', description: '', categoryId: '', tags: '', isActive: true });
   const [variants, setVariants] = useState<VariantInput[]>([emptyVariant()]);
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    fetch('/api/categories').then((r) => r.ok ? r.json() : null).then((j) => { if (j?.data) setCategories(j.data); }).catch(() => {});
+  }, []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -62,7 +68,7 @@ export default function NewProductPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'Montserrat, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '40px 32px' }}>
         <div style={{ marginBottom: 32 }}>
           <Link href="/admin/products" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Products</Link>
@@ -76,7 +82,18 @@ export default function NewProductPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div><label style={labelStyle}>Product Name</label><input required value={form.name} onChange={(e) => updateForm('name', e.target.value)} style={inputStyle} /></div>
               <div><label style={labelStyle}>Description</label><textarea required value={form.description} onChange={(e) => updateForm('description', e.target.value)} rows={4} style={{ ...inputStyle, resize: 'vertical' }} /></div>
-              <div><label style={labelStyle}>Category ID</label><input required value={form.categoryId} onChange={(e) => updateForm('categoryId', e.target.value)} placeholder="UUID" style={inputStyle} /></div>
+              <div>
+                <label style={labelStyle}>Category</label>
+                <select required value={form.categoryId} onChange={(e) => updateForm('categoryId', e.target.value)} style={{ ...inputStyle, appearance: 'none' }}>
+                  <option value="">— Select category —</option>
+                  {categories.map((cat) => [
+                    <option key={cat.id} value={cat.id}>{cat.name}</option>,
+                    ...(cat.children ?? []).map((sub) => (
+                      <option key={sub.id} value={sub.id}>&nbsp;&nbsp;↳ {sub.name}</option>
+                    )),
+                  ])}
+                </select>
+              </div>
               <div><label style={labelStyle}>Tags (comma-separated)</label><input value={form.tags} onChange={(e) => updateForm('tags', e.target.value)} placeholder="cushion, velvet, luxury" style={inputStyle} /></div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
                 <input type="checkbox" checked={form.isActive} onChange={(e) => updateForm('isActive', e.target.checked)} style={{ accentColor: '#abcfb8', width: 16, height: 16 }} />

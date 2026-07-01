@@ -27,7 +27,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
               outline: i === selected ? '2px solid #abcfb8' : '2px solid transparent', borderRadius: 2,
             }}
           >
-            <Image src={img.url} alt={img.altText ?? ''} fill sizes="72px" style={{ objectFit: 'cover' }} />
+            <Image src={img.url} alt="" fill sizes="72px" style={{ objectFit: 'cover' }} />
           </button>
         ))}
       </div>
@@ -36,7 +36,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
       <div style={{ position: 'relative', aspectRatio: '1', background: '#1c1c18', overflow: 'hidden', borderRadius: 4 }}>
         <Image
           src={images[selected].url}
-          alt={images[selected].altText ?? ''}
+          alt=""
           fill
           priority={selected === 0}
           sizes="(max-width: 1280px) 50vw, 600px"

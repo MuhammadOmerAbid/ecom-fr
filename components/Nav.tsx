@@ -48,7 +48,7 @@ export default function Nav() {
           }}
         >
           {/* Logo */}
-          <Link href="/" style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-.02em', color: '#e5e2dc', textDecoration: 'none' }}>
+          <Link href="/" style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, letterSpacing: '-.035em', color: '#e5e2dc', textDecoration: 'none' }}>
             LuminaDecor
           </Link>
 
@@ -134,7 +134,7 @@ export default function Nav() {
         style={{ position: 'fixed', top: 0, right: 0, bottom: 0, zIndex: 90, width: '82%', maxWidth: 340, background: '#16160f', borderLeft: '1px solid #2a2a26', display: 'flex', flexDirection: 'column', padding: '24px 28px', transition: 'transform .5s cubic-bezier(.22,1,.36,1)', boxShadow: '-24px 0 70px rgba(0,0,0,.5)', transform: menuOpen ? 'translateX(0)' : 'translateX(105%)' }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 20, borderBottom: '1px solid #2a2a26', marginBottom: 24 }}>
-          <span style={{ fontSize: 18, fontWeight: 700, color: '#abcfb8' }}>LuminaDecor</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, letterSpacing: '-.035em', color: '#abcfb8' }}>LuminaDecor</span>
           <button onClick={() => setMenuOpen(false)} style={{ width: 40, height: 40, borderRadius: 9999, background: 'rgba(229,226,220,.06)', border: '1px solid rgba(229,226,220,.1)', color: '#e5e2dc', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <span className="ms" style={{ fontSize: 22 }}>close</span>
           </button>

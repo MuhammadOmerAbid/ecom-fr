@@ -25,9 +25,10 @@ const config: Config = {
         cream: '#f9f6f1',
       },
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
-        display: ['Comfortaa', 'cursive'],
-        mono: ['Geist Mono', 'monospace'],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
+        accent: ['var(--font-accent)'],
+        mono: ['var(--font-mono)'],
       },
       borderRadius: {
         pill: '9999px',

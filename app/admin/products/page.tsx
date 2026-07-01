@@ -1,23 +1,28 @@
-import { auth } from '@/lib/auth';
+import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Product } from '@/types';
+import { DEMO_PRODUCTS } from '@/lib/demo-products';
 import { formatPrice } from '@/lib/utils';
 
 async function getProducts(): Promise<Product[]> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?pageSize=50`, { next: { revalidate: 0 } });
-  if (!res.ok) return [];
-  return (await res.json()).data;
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?pageSize=50`, { next: { revalidate: 0 }, signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error('api error');
+    const data = (await res.json()).data;
+    if (Array.isArray(data) && data.length > 0) return data;
+  } catch {}
+  return DEMO_PRODUCTS;
 }
 
 export default async function AdminProductsPage() {
-  const session = await auth();
+  const session = await devAuth();
   if (!session || !['ADMIN', 'STAFF'].includes((session.user as { role?: string }).role ?? '')) redirect('/');
 
   const products = await getProducts();
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'Montserrat, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
@@ -40,8 +45,8 @@ export default async function AdminProductsPage() {
             return (
               <div key={p.id} style={{ display: 'grid', gridTemplateColumns: '1fr 120px 100px 80px 80px', padding: '16px 20px', borderBottom: '1px solid #1c1c18', alignItems: 'center' }}>
                 <div>
-                  <Link href={`/admin/products/${p.id}`} style={{ fontSize: 14, color: '#e5e2dc', textDecoration: 'none', fontWeight: 500 }}>{p.name}</Link>
-                  <p style={{ fontSize: 11, color: '#8b928c', margin: '2px 0 0' }}>{p.variants.length} variant(s)</p>
+                  <p style={{ fontSize: 14, color: '#e5e2dc', fontWeight: 500, margin: '0 0 2px' }}>{p.name}</p>
+                  <p style={{ fontSize: 11, color: '#8b928c', margin: 0 }}>{p.variants.length} variant(s)</p>
                 </div>
                 <span style={{ fontSize: 13, color: '#c1c8c2' }}>{p.category?.name}</span>
                 <span style={{ fontSize: 13, color: '#c1c8c2' }}>{formatPrice(Number(p.variants[0]?.price ?? 0))}</span>

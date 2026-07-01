@@ -72,7 +72,7 @@ export default function CheckoutPage() {
       <Nav />
       <main style={{ minHeight: '100vh', background: '#141410', paddingTop: 100 }}>
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '48px 32px' }}>
-          <h1 style={{ fontFamily: 'Comfortaa, cursive', fontSize: 36, fontWeight: 300, color: '#e5e2dc', marginBottom: 40 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 300, color: '#e5e2dc', marginBottom: 40 }}>
             Checkout
           </h1>
 

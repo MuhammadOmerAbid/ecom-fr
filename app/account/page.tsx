@@ -1,11 +1,11 @@
-import { auth } from '@/lib/auth';
+import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
 export default async function AccountPage() {
-  const session = await auth();
+  const session = await devAuth();
   if (!session) redirect('/login?callbackUrl=/account');
 
   const { user } = session;
@@ -15,7 +15,7 @@ export default async function AccountPage() {
       <Nav />
       <main style={{ minHeight: '100vh', background: '#141410', paddingTop: 100 }}>
         <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 32px' }}>
-          <h1 style={{ fontFamily: 'Comfortaa, cursive', fontSize: 36, fontWeight: 300, color: '#e5e2dc', marginBottom: 48 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 300, color: '#e5e2dc', marginBottom: 48 }}>
             My Account
           </h1>
 
@@ -26,6 +26,7 @@ export default async function AccountPage() {
                 { href: '/account', label: 'Overview' },
                 { href: '/account/orders', label: 'Orders' },
                 { href: '/account/wishlist', label: 'Wishlist' },
+                { href: '/account/addresses', label: 'Addresses' },
               ].map(({ href, label }) => (
                 <Link key={href} href={href} style={{ padding: '10px 14px', fontSize: 13, color: '#c1c8c2', textDecoration: 'none', borderRadius: 4, background: href === '/account' ? '#1c1c18' : 'transparent' }}>
                   {label}

@@ -91,7 +91,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p style={{ fontSize: 10, color: '#8b928c', margin: '0 0 6px', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
           {product.category?.name}
         </p>
-        <h3 style={{ fontSize: 15, fontWeight: 400, color: '#e5e2dc', margin: '0 0 10px', lineHeight: 1.3, fontFamily: 'Comfortaa, cursive' }}>
+        <h3 style={{ fontSize: 15, fontWeight: 400, color: '#e5e2dc', margin: '0 0 10px', lineHeight: 1.3, fontFamily: 'var(--font-display)' }}>
           {product.name}
         </h3>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>

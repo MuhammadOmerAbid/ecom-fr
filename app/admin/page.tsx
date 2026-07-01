@@ -1,4 +1,4 @@
-import { auth } from '@/lib/auth';
+import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 
@@ -13,19 +13,21 @@ const NAV_LINKS = [
   { label: 'Dashboard', href: '/admin' },
   { label: 'Products', href: '/admin/products' },
   { label: 'Inventory', href: '/admin/inventory' },
+  { label: 'Audit Log', href: '/admin/inventory/audit' },
   { label: 'Orders', href: '/admin/orders' },
   { label: 'Customers', href: '/admin/customers' },
+  { label: 'Discounts', href: '/admin/discounts' },
   { label: 'Reports', href: '/admin/reports' },
 ];
 
 export default async function AdminDashboard() {
-  const session = await auth();
+  const session = await devAuth();
   if (!session || !['ADMIN', 'STAFF'].includes((session.user as { role?: string }).role ?? '')) {
     redirect('/');
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#0f0f0c', fontFamily: 'Montserrat, sans-serif' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
       {/* Sidebar */}
       <aside style={{ width: 220, background: '#141410', borderRight: '1px solid #2a2a26', display: 'flex', flexDirection: 'column', padding: '32px 0' }}>
         <div style={{ padding: '0 24px 32px', borderBottom: '1px solid #2a2a26', marginBottom: 16 }}>
@@ -62,8 +64,10 @@ export default async function AdminDashboard() {
             <h2 style={{ fontSize: 14, fontWeight: 600, color: '#e5e2dc', margin: '0 0 16px' }}>Quick Actions</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <Link href="/admin/products/new" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>+ Add New Product</Link>
-              <Link href="/admin/orders" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>View Pending Orders</Link>
-              <Link href="/admin/inventory" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>Check Low Stock</Link>
+              <Link href="/admin/orders?status=PENDING" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>View Pending Orders</Link>
+              <Link href="/admin/inventory?status=low" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>Check Low Stock</Link>
+              <Link href="/admin/discounts" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>Manage Discount Codes</Link>
+              <Link href="/admin/inventory/audit" style={{ fontSize: 13, color: '#abcfb8', textDecoration: 'none' }}>View Audit Log</Link>
             </div>
           </div>
           <div style={{ background: '#141410', border: '1px solid #2a2a26', padding: '28px', borderRadius: 4 }}>

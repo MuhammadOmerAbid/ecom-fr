@@ -16,8 +16,8 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
-  parentId: string | null;
-  imageUrl: string | null;
+  parentId?: string | null;
+  imageUrl?: string | null;
   children?: Category[];
 }
 
@@ -26,6 +26,8 @@ export interface ProductImage {
   url: string;
   isPrimary: boolean;
   order: number;
+  altText?: string;
+  productId?: string;
 }
 
 export interface ProductVariant {
@@ -37,6 +39,7 @@ export interface ProductVariant {
   price: number;
   compareAtPrice: number | null;
   inventory?: InventoryRecord;
+  productId?: string;
 }
 
 export interface Product {
@@ -51,8 +54,8 @@ export interface Product {
   tags: string[];
   images: ProductImage[];
   variants: ProductVariant[];
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string | Date;
+  updatedAt: string | Date;
 }
 
 export interface InventoryRecord {

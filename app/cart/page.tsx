@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import useStore from '@/store/useStore';
@@ -34,7 +35,7 @@ export default function CartPage() {
       <Nav />
       <main style={{ minHeight: '100vh', background: '#141410', paddingTop: 100 }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '48px 32px' }}>
-          <h1 style={{ fontFamily: 'Comfortaa, cursive', fontSize: 40, fontWeight: 300, color: '#e5e2dc', marginBottom: 48 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 40, fontWeight: 300, color: '#e5e2dc', marginBottom: 48 }}>
             Your Cart
           </h1>
 
@@ -51,9 +52,16 @@ export default function CartPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 1, background: '#2a2a26' }}>
                 {cart.map((item) => (
                   <div key={item.id} style={{ background: '#141410', padding: '24px', display: 'flex', gap: 20, alignItems: 'center' }}>
-                    <div style={{ width: 80, height: 80, background: '#1c1c18', borderRadius: 4, flexShrink: 0 }} />
+                    <div style={{ width: 80, height: 80, background: '#1c1c18', borderRadius: 4, flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
+                      {item.image ? (
+                        <Image src={item.image} alt={item.name} fill sizes="80px" style={{ objectFit: 'cover' }} />
+                      ) : (
+                        <div style={{ width: '100%', height: '100%', background: '#1c1c18' }} />
+                      )}
+                    </div>
                     <div style={{ flex: 1 }}>
-                      <p style={{ color: '#e5e2dc', fontWeight: 600, marginBottom: 4 }}>{item.name}</p>
+                      <p style={{ color: '#e5e2dc', fontWeight: 600, marginBottom: 2 }}>{item.name}</p>
+                      {item.sub && <p style={{ color: '#8b928c', fontSize: 12, marginBottom: 4 }}>{item.sub}</p>}
                       <p style={{ color: '#8b928c', fontSize: 12 }}>{formatPrice(item.price)}</p>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

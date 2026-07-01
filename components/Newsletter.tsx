@@ -26,7 +26,7 @@ export default function Newsletter() {
           The Lumina Journal
         </span>
         <h2
-          style={{ fontFamily: "'Comfortaa', cursive", fontSize: 44, fontWeight: 700, letterSpacing: '-.02em', lineHeight: 1.12, margin: '18px 0 16px' }}
+          style={{ fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 700, letterSpacing: '-.035em', lineHeight: 1.12, margin: '18px 0 16px' }}
           className="h2-resp"
         >
           Designed for the refined home
@@ -68,7 +68,7 @@ export default function Newsletter() {
                 padding: '16px 24px',
                 color: '#e5e2dc',
                 fontSize: 15,
-                fontFamily: "'Montserrat', sans-serif",
+                fontFamily: 'var(--font-sans)',
                 outline: 'none',
                 transition: 'border-color .2s',
               }}

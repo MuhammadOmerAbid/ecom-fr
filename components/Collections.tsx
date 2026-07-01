@@ -59,10 +59,10 @@ export default function Collections() {
         <div style={{ maxWidth: 560 }}>
           <h2
             style={{
-              fontFamily: "'Comfortaa', cursive",
+              fontFamily: 'var(--font-display)',
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: '-.02em',
+              letterSpacing: '-.035em',
               lineHeight: 1.12,
               margin: 0,
             }}

@@ -1,21 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300..900;1,300..800&family=Geist+Mono:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Montserrat:ital,wght@0,300..900;1,300..800&family=Geist+Mono:wght@300..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-sans: 'Montserrat', sans-serif;
+  --font-display: 'Comfortaa', 'Montserrat', sans-serif;
+  --font-accent: 'The Seasons', 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Geist Mono', monospace;
+}
+
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-sans);
   background: #141410;
   color: #e5e2dc;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   scroll-behavior: smooth;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+}
+
+.font-display-soft {
+  font-family: var(--font-display);
+  letter-spacing: -.035em;
 }
 
 ::selection { background: #abcfb8; color: #163627; }

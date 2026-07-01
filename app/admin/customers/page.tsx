@@ -1,24 +1,28 @@
-import { auth } from '@/lib/auth';
+import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils';
 import type { User } from '@/types';
+import { DEMO_CUSTOMERS } from '@/lib/demo-admin-data';
 
 async function getCustomers(): Promise<User[]> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`, { next: { revalidate: 0 } });
-  if (!res.ok) return [];
-  return (await res.json()).data;
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/users`, { next: { revalidate: 0 }, signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error('api error');
+    const data = (await res.json()).data;
+    if (Array.isArray(data) && data.length > 0) return data;
+  } catch {}
+  return DEMO_CUSTOMERS;
 }
 
 export default async function AdminCustomersPage() {
-  const session = await auth();
-  // Only ADMIN can view customers per RBAC middleware
+  const session = await devAuth();
   if (!session || (session.user as { role?: string }).role !== 'ADMIN') redirect('/admin');
 
   const customers = await getCustomers();
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'Montserrat, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 32px' }}>
         <div style={{ marginBottom: 32 }}>
           <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>

@@ -26,7 +26,7 @@ function SearchResults() {
             ? data
             : DEMO_PRODUCTS.filter((p) =>
                 p.name.toLowerCase().includes(q.toLowerCase()) ||
-                p.description.toLowerCase().includes(q.toLowerCase()) ||
+                p.description?.toLowerCase().includes(q.toLowerCase()) ||
                 p.tags?.some((t: string) => t.toLowerCase().includes(q.toLowerCase()))
               )
         );
@@ -35,7 +35,7 @@ function SearchResults() {
         setProducts(
           DEMO_PRODUCTS.filter((p) =>
             p.name.toLowerCase().includes(q.toLowerCase()) ||
-            p.description.toLowerCase().includes(q.toLowerCase())
+            p.description?.toLowerCase().includes(q.toLowerCase())
           )
         )
       )

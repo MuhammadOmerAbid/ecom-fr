@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return { title: 'Product Not Found' };
   return {
     title: `${product.name} — LuminaDecor`,
-    description: product.description.slice(0, 160),
+    description: product.description?.slice(0, 160),
     openGraph: { images: [{ url: product.images.find((i) => i.isPrimary)?.url ?? '' }] },
   };
 }
@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = await getProduct(params.slug);
   if (!product) notFound();
 
-  const related = await getRelated(product.categoryId, product.id);
+  const related = product.categoryId ? await getRelated(product.categoryId, product.id) : [];
   const primaryVariant = product.variants[0];
   const stockStatus = primaryVariant?.inventory
     ? getStockStatus(primaryVariant.inventory.quantity, primaryVariant.inventory.reorderPoint)
@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             <div style={{ position: 'sticky', top: 120 }}>
               <p style={{ fontSize: 10, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#8b928c', marginBottom: 12 }}>
-                {product.category.name}
+                {product.category?.name}
               </p>
               <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3vw, 40px)', fontWeight: 300, color: '#e5e2dc', margin: '0 0 20px', lineHeight: 1.2 }}>
                 {product.name}
@@ -116,7 +116,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 You may also like
               </p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 300, color: '#e5e2dc', margin: '0 0 40px' }}>
-                From {product.category.name}
+                From {product.category?.name ?? 'this collection'}
               </h2>
               <ProductGrid products={related} />
             </section>

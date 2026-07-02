@@ -29,7 +29,7 @@ function SuccessContent() {
             Thank you for your purchase
           </h1>
           <p style={{ fontSize: 14, color: '#8b928c', lineHeight: 1.7, marginBottom: 8 }}>
-            We've received your order and are preparing it with care. You'll receive a confirmation email shortly.
+            We&apos;ve received your order and are preparing it with care. You&apos;ll receive a confirmation email shortly.
           </p>
 
           {orderId && (

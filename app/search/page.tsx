@@ -71,7 +71,7 @@ function SearchResults() {
             </div>
           ) : products.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
-              <p style={{ fontSize: 14, color: '#8b928c', marginBottom: 16 }}>No products found for "{q}".</p>
+              <p style={{ fontSize: 14, color: '#8b928c', marginBottom: 16 }}>No products found for &quot;{q}&quot;.</p>
               <a href="/shop" style={{ fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#abcfb8', textDecoration: 'none' }}>
                 Browse all products →
               </a>

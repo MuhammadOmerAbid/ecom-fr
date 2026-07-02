@@ -89,7 +89,7 @@ export default function Collections() {
         }}
         className="bento-grid"
       >
-        {COLLECTIONS.map((col, i) => (
+        {COLLECTIONS.map((col) => (
           <Link
             key={col.title}
             href={col.href}

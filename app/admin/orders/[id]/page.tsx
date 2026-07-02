@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -30,16 +30,16 @@ export default function AdminOrderDetailPage() {
   const [carrier, setCarrier] = useState('');
   const [error, setError] = useState('');
 
-  async function load() {
+  const load = useCallback(async () => {
     try {
       const res = await fetch(`/api/orders/${id}`);
       if (res.ok) setOrder((await res.json()).data);
       else setError('Order not found.');
     } catch { setError('Failed to load order.'); }
     setLoading(false);
-  }
+  }, [id]);
 
-  useEffect(() => { load(); }, [id]);
+  useEffect(() => { load(); }, [load]);
 
   async function updateStatus(newStatus: string) {
     if (newStatus === 'SHIPPED' && !tracking) { setError('Tracking number required.'); return; }

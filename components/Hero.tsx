@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import useStore from '@/store/useStore';
 
@@ -117,7 +118,7 @@ export default function Hero() {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = 'scale(1.1)'; (e.currentTarget as HTMLElement).style.opacity = '1'; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; (e.currentTarget as HTMLElement).style.opacity = i === 0 ? '1' : '0.6'; }}
             >
-              <img src={t.src} alt={t.alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src={t.src} alt={t.alt} width={60} height={60} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           ))}
           <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 8 }}>
@@ -161,9 +162,11 @@ export default function Hero() {
             }}
           />
           {/* chair */}
-          <img
+          <Image
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaOUUWQnThOvcNfppaRWdS01-jTdO8653EgEciHCldudYblW6r2whIrodP6R60KY1soj4MZfSQQEoKYGuXA5cLELo_G4oEbpL-piPB4g5OfoGUb6ZB4pDoJeoIvnGQ2OhOKIWWcYTviqXYPA3AcfIb3bzy_w-PPf4_AasOGaM6Va930K6vpOEBH8ELMQapePp9uCaTbiWx8QuADr0iT9A3Ujsz311uioNugnHDg_cEIUYsHbzyObKBHYP4eGXVfmPLoKwCqbzuiGjR"
             alt="Orris Chair in emerald velvet"
+            width={378}
+            height={480}
             className="animate-chair-rise"
             style={{
               position: 'absolute',
@@ -171,6 +174,7 @@ export default function Hero() {
               bottom: 186,
               transform: 'translateX(-50%)',
               width: '84%',
+              height: 'auto',
               zIndex: 3,
               filter: 'drop-shadow(0 34px 42px rgba(0,0,0,.55))',
             }}

@@ -47,7 +47,7 @@ export default async function AdminCustomersPage() {
               <span style={{ fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.role === 'ADMIN' ? '#abcfb8' : c.role === 'STAFF' ? '#3498db' : '#8b928c' }}>
                 {c.role}
               </span>
-              <span style={{ fontSize: 12, color: '#8b928c' }}>{formatDate(c.createdAt.toString())}</span>
+              <span style={{ fontSize: 12, color: '#8b928c' }}>{c.createdAt ? formatDate(c.createdAt.toString()) : '—'}</span>
             </div>
           ))}
         </div>

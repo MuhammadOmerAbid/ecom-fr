@@ -12,7 +12,7 @@ node_modules/
 /build
 
 # ─── Environment variables ───────────────────────────────────────────────────
-# Keep .env.example — it's safe to commit (no real secrets)
+# Keep .env.local.example — it's safe to commit (no real secrets)
 .env
 .env.local
 .env.development.local

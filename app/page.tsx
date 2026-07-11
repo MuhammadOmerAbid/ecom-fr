@@ -6,7 +6,7 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Collections from '@/components/Collections';
 import Craftsmanship from '@/components/Craftsmanship';
-import Products from '@/components/Products';
+import ShopCTA from '@/components/ShopCTA';
 import Newsletter from '@/components/Newsletter';
 import Footer from '@/components/Footer';
 
@@ -16,13 +16,10 @@ export default function Home() {
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), 2300);
 
-    // Scroll-reveal observer
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-          }
+          if (entry.isIntersecting) entry.target.classList.add('revealed');
         });
       },
       { threshold: 0.1 }
@@ -43,7 +40,7 @@ export default function Home() {
         <Hero />
         <Collections />
         <Craftsmanship />
-        <Products />
+        <ShopCTA />
         <Newsletter />
         <Footer />
       </div>

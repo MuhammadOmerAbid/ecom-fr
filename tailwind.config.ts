@@ -9,6 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Bold black/white landing-page palette — namespaced separately from
+        // the surface/primary tokens the shop & admin UI already use.
+        ink: '#000000',
+        'ink-soft': '#0a0a0a',
+        paper: '#f5f4f0',
+        muted: '#8f8f8a',
+        hairline: 'rgba(245,244,240,0.14)',
         surface: '#141410',
         'surface-dim': '#0e0e0b',
         'surface-low': '#1c1c18',
@@ -29,6 +36,10 @@ const config: Config = {
         display: ['var(--font-display)'],
         accent: ['var(--font-accent)'],
         mono: ['var(--font-mono)'],
+        // Landing page only
+        'home-display': ['var(--font-home-display)'],
+        'home-accent': ['var(--font-home-accent)'],
+        'home-body': ['var(--font-home-body)'],
       },
       borderRadius: {
         pill: '9999px',

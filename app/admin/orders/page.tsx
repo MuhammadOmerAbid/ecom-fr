@@ -1,5 +1,3 @@
-import { devAuth } from '@/lib/demo-auth';
-import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Order } from '@/types';
 import { DEMO_ORDERS } from '@/lib/demo-admin-data';
@@ -23,19 +21,14 @@ async function getOrders(status?: string): Promise<Order[]> {
 }
 
 export default async function AdminOrdersPage({ searchParams }: { searchParams: { status?: string } }) {
-  const session = await devAuth();
-  if (!session || !['ADMIN', 'STAFF'].includes((session.user as { role?: string }).role ?? '')) redirect('/');
-
   const orders = await getOrders(searchParams.status);
 
   const STATUS_TABS = ['All', 'PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ marginBottom: 32 }}>
-          <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
-          <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Orders</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: 0 }}>Orders</h1>
         </div>
 
         <div style={{ display: 'flex', gap: 0, marginBottom: 28, borderBottom: '1px solid #2a2a26' }}>
@@ -71,7 +64,6 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             </div>
           ))}
         </div>
-      </div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { formatPrice, formatDate } from '@/lib/utils';
 
 interface Discount {
@@ -76,12 +75,10 @@ export default function AdminDiscountsPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
-            <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
-            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Discounts</h1>
+            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: 0 }}>Discounts</h1>
           </div>
           <button onClick={() => setShowForm((v) => !v)} style={{ background: '#abcfb8', color: '#141410', border: 'none', padding: '10px 20px', fontSize: 12, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', borderRadius: 4 }}>
             {showForm ? 'Cancel' : '+ New Code'}
@@ -162,7 +159,6 @@ export default function AdminDiscountsPage() {
             ))}
           </div>
         )}
-      </div>
     </div>
   );
 }

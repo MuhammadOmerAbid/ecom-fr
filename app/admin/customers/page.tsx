@@ -1,6 +1,5 @@
 import { devAuth } from '@/lib/demo-auth';
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
 import { formatDate } from '@/lib/utils';
 import type { User } from '@/types';
 import { DEMO_CUSTOMERS } from '@/lib/demo-admin-data';
@@ -16,17 +15,16 @@ async function getCustomers(): Promise<User[]> {
 }
 
 export default async function AdminCustomersPage() {
+  // Layout already confirms STAFF/ADMIN; this section is further restricted to ADMIN only.
   const session = await devAuth();
-  if (!session || (session.user as { role?: string }).role !== 'ADMIN') redirect('/admin');
+  if ((session?.user as { role?: string } | undefined)?.role !== 'ADMIN') redirect('/admin');
 
   const customers = await getCustomers();
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ marginBottom: 32 }}>
-          <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
-          <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Customers</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: 0 }}>Customers</h1>
         </div>
 
         <div style={{ background: '#141410', border: '1px solid #2a2a26', borderRadius: 4, overflow: 'hidden' }}>
@@ -51,7 +49,6 @@ export default async function AdminCustomersPage() {
             </div>
           ))}
         </div>
-      </div>
     </div>
   );
 }

@@ -70,8 +70,8 @@ export default function AdminOrderDetailPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
+      <div style={{ maxWidth: 1100 }}>
         <Link href="/admin/orders" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Orders</Link>
 
         {loading && <p style={{ color: '#8b928c', fontSize: 13, marginTop: 24 }}>Loading…</p>}

@@ -57,8 +57,7 @@ export default function AdminInventoryAuditPage() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ marginBottom: 32 }}>
           <Link href="/admin/inventory" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Inventory</Link>
           <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Inventory Audit Log</h1>
@@ -110,7 +109,6 @@ export default function AdminInventoryAuditPage() {
             </button>
           </div>
         )}
-      </div>
     </div>
   );
 }

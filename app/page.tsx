@@ -1,20 +1,20 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Splash from '@/components/Splash';
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import Collections from '@/components/Collections';
-import Craftsmanship from '@/components/Craftsmanship';
-import ShopCTA from '@/components/ShopCTA';
-import Newsletter from '@/components/Newsletter';
-import Footer from '@/components/Footer';
+import HomePreloader from '@/components/home/HomePreloader';
+import HomeNav from '@/components/home/HomeNav';
+import HomeHero from '@/components/home/HomeHero';
+import HomeCollections from '@/components/home/HomeCollections';
+import HomePhilosophy from '@/components/home/HomePhilosophy';
+import HomeShopCTA from '@/components/home/HomeShopCTA';
+import HomeNewsletter from '@/components/home/HomeNewsletter';
+import HomeFooter from '@/components/home/HomeFooter';
 
 export default function Home() {
   const [splash, setSplash] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setSplash(false), 2300);
+    const t = setTimeout(() => setSplash(false), 1800);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,15 +34,15 @@ export default function Home() {
 
   return (
     <>
-      <Splash visible={splash} />
-      <div style={{ position: 'relative', width: '100%', overflow: 'hidden', background: '#141410' }}>
-        <Nav />
-        <Hero />
-        <Collections />
-        <Craftsmanship />
-        <ShopCTA />
-        <Newsletter />
-        <Footer />
+      <HomePreloader visible={splash} />
+      <div className="relative w-full overflow-hidden bg-ink font-home-body">
+        <HomeNav />
+        <HomeHero />
+        <HomeCollections />
+        <HomePhilosophy />
+        <HomeShopCTA />
+        <HomeNewsletter />
+        <HomeFooter />
       </div>
     </>
   );

@@ -21,8 +21,9 @@ async function getRevenue(period = 'month'): Promise<RevenueData> {
 }
 
 export default async function AdminReportsPage({ searchParams }: { searchParams: { period?: string } }) {
+  // Layout already confirms STAFF/ADMIN; this section is further restricted to ADMIN only.
   const session = await devAuth();
-  if (!session || (session.user as { role?: string }).role !== 'ADMIN') redirect('/admin');
+  if ((session?.user as { role?: string } | undefined)?.role !== 'ADMIN') redirect('/admin');
 
   const period = searchParams.period ?? 'month';
   const data = await getRevenue(period);
@@ -30,12 +31,10 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
   const PERIODS = [{ value: 'day', label: '30 Days' }, { value: 'week', label: '12 Weeks' }, { value: 'month', label: '12 Months' }];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
-            <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
-            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Reports</h1>
+            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: 0 }}>Reports</h1>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             {PERIODS.map(({ value, label }) => (
@@ -92,7 +91,6 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
             ))}
           </div>
         </div>
-      </div>
     </div>
   );
 }

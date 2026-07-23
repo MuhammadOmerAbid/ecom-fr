@@ -1,5 +1,3 @@
-import { devAuth } from '@/lib/demo-auth';
-import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Product } from '@/types';
 import { DEMO_PRODUCTS } from '@/lib/demo-products';
@@ -16,18 +14,13 @@ async function getProducts(): Promise<Product[]> {
 }
 
 export default async function AdminProductsPage() {
-  const session = await devAuth();
-  if (!session || !['ADMIN', 'STAFF'].includes((session.user as { role?: string }).role ?? '')) redirect('/');
-
   const products = await getProducts();
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f0f0c', fontFamily: 'var(--font-sans)' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 32px' }}>
+    <div style={{ padding: '40px 48px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <div>
-            <Link href="/admin" style={{ fontSize: 12, color: '#8b928c', textDecoration: 'none' }}>← Dashboard</Link>
-            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: '8px 0 0' }}>Products</h1>
+            <h1 style={{ fontSize: 24, fontWeight: 300, color: '#e5e2dc', margin: 0 }}>Products</h1>
           </div>
           <Link href="/admin/products/new" style={{ background: '#abcfb8', color: '#141410', padding: '10px 20px', fontSize: 12, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', borderRadius: 4, textDecoration: 'none' }}>
             + Add Product
@@ -58,7 +51,6 @@ export default async function AdminProductsPage() {
             );
           })}
         </div>
-      </div>
     </div>
   );
 }

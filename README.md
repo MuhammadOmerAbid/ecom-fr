@@ -4,14 +4,14 @@
 
 **Customer-facing storefront and internal admin panel for the Decor home décor e-commerce platform.**
 
-[![CI](https://github.com/your-org/ecom-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/ecom-fr/actions/workflows/ci.yml)
+[![CI](https://github.com/MuhammadOmerAbid/ecom-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/MuhammadOmerAbid/ecom-fr/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D18.x-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 
-[Live Demo](https://your-demo-url.vercel.app) · [Report Bug](https://github.com/your-org/ecom-fr/issues/new?template=bug_report.md) · [Request Feature](https://github.com/your-org/ecom-fr/issues/new?template=feature_request.md) · [Backend Repo](https://github.com/your-org/ecom-br)
+[Report Bug](https://github.com/MuhammadOmerAbid/ecom-fr/issues/new?template=bug_report.md) · [Request Feature](https://github.com/MuhammadOmerAbid/ecom-fr/issues/new?template=feature_request.md) · [Backend Repo](https://github.com/MuhammadOmerAbid/ecom-br)
 
 </div>
 
@@ -43,7 +43,7 @@ Decor is a full-stack e-commerce platform for a home décor business. This repos
 
 The platform is built as a Next.js 14 App Router application with React Server Components for maximum performance. Authentication and role-based access control gate the admin routes from the storefront at the server middleware level.
 
-> **Related repository:** [`ecom-br`](https://github.com/your-org/ecom-br) — API layer, Prisma schema, and business logic services.
+> **Related repository:** [`ecom-br`](https://github.com/MuhammadOmerAbid/ecom-br) — API layer, Prisma schema, and business logic services.
 
 ---
 
@@ -145,12 +145,12 @@ ecom-fr/
 
 - **Node.js** >= 18.x — [Download](https://nodejs.org)
 - **npm** >= 9.x or **yarn** >= 1.22
-- **Backend running** — follow setup in [`ecom-br`](https://github.com/your-org/ecom-br)
+- **Backend running** — follow setup in [`ecom-br`](https://github.com/MuhammadOmerAbid/ecom-br)
 
 ### Installation
 
 ```bash
-git clone https://github.com/your-org/ecom-fr.git
+git clone https://github.com/MuhammadOmerAbid/ecom-fr.git
 cd ecom-fr
 npm install
 ```
@@ -267,8 +267,8 @@ Ensure all environment variables are configured in the Vercel project dashboard 
 We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, branch naming conventions, commit message format, and pull request process.
 
 **Quick links:**
-- [Open a bug report](https://github.com/your-org/ecom-fr/issues/new?template=bug_report.md)
-- [Request a feature](https://github.com/your-org/ecom-fr/issues/new?template=feature_request.md)
+- [Open a bug report](https://github.com/MuhammadOmerAbid/ecom-fr/issues/new?template=bug_report.md)
+- [Request a feature](https://github.com/MuhammadOmerAbid/ecom-fr/issues/new?template=feature_request.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ---
